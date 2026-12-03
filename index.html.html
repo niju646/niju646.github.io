@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niju Sajeev | Flutter Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--ink:#0e1a2b;--muted:#4b5b72;--line:#d8e0ec;
+  --accent:#0b6bcb;--accent-ink:#ffffff;--tag:#e6f0fb;--screen:#0e1a2b;--screen-ink:#e8f1fc;--ok:#13a38f;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1422;--surface:#122036;--ink:#e8f1fc;--muted:#9db0c9;--line:#22344f;
+    --accent:#5aa9ff;--accent-ink:#06121f;--tag:#16294a;--screen:#060d18;--screen-ink:#e8f1fc;--ok:#3fd1b8;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1422;--surface:#122036;--ink:#e8f1fc;--muted:#9db0c9;--line:#22344f;
+  --accent:#5aa9ff;--accent-ink:#06121f;--tag:#16294a;--screen:#060d18;--screen-ink:#e8f1fc;--ok:#3fd1b8;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;padding:20px 0;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:36px 0 64px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.badge{display:inline-block;background:var(--tag);color:var(--accent);font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 0 44px}
+.glance div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glance b{display:block;font-size:24px;color:var(--accent);line-height:1.2}
+.glance span{font-size:13.5px;color:var(--muted)}
+.bring{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bring li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px}
+.bring strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.phone{width:min(260px,100%);margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--screen);padding:18px 14px 22px;color:var(--screen-ink)}
+.phone .notch{width:70px;height:7px;border-radius:5px;background:var(--line);margin:0 auto 16px;opacity:.5}
+.phone h3{font-size:13px;margin:0 0 10px;font-weight:600;opacity:.8}
+.app{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(120,170,230,.12);margin-bottom:8px;font-size:13px}
+.app i{width:30px;height:30px;border-radius:9px;background:var(--accent);flex:none}
+.app small{display:block;opacity:.65;font-size:11px}
+.live{color:var(--ok);font-weight:600}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 26px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:8px 0;color:var(--muted);font-size:15px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:var(--tag);color:var(--accent);font-size:12.5px;padding:3px 10px;border-radius:99px;font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skills h3{font-size:15px;margin:0 0 8px}
+.job{display:grid;grid-template-columns:170px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.when{color:var(--muted);font-size:14px}
+.job h3{margin:0;font-size:18px}
+.job .co{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:6px}
+.job ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.contact a.big{font-size:22px;font-weight:600;word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Sections">
+    <a href="#about">Why hire me</a><a href="#skills">Skills</a><a href="#stack">Frontend and backend</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <div class="badge">Open to Flutter Developer roles</div>
+      <h1>Niju Sajeev, Flutter Developer who ships production apps.</h1>
+      <p class="lead">1.5+ years building cross-platform e-commerce and communication apps in Flutter, with Node.js and NestJS backend experience. Currently at Kenland IT Solutions, Technopark. Looking for a full-time role in Bengaluru, Kochi, Thiruvananthapuram or remote.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:nijusajeev434@gmail.com?subject=Flutter%20Developer%20opportunity">Contact me about a role</a>
+        <a class="btn ghost" href="#projects">View my work</a>
+      </div>
+    </div>
+    <div class="phone" role="img" aria-label="Phone showing Niju’s apps">
+      <div class="notch"></div>
+      <h3>My apps</h3>
+      <div class="app"><i></i><div>Acadobs<small><span class="live">Live on Google Play</span></small></div></div>
+      <div class="app"><i></i><div>Shopynker<small>Location-based shopping</small></div></div>
+      <div class="app"><i></i><div>Blood Donation<small>Donor coordination</small></div></div>
+    </div>
+  </header>
+
+  <div class="glance" aria-label="At a glance">
+    <div><b>1.5+ years</b><span>Professional Flutter experience</span></div>
+    <div><b>4 projects</b><span>Mobile apps and backend APIs</span></div>
+    <div><b>Google Play</b><span>Published app, Acadobs</span></div>
+    <div><b>Full stack</b><span>Flutter with NestJS and Node.js</span></div>
+  </div>
+
+  <section id="about">
+    <h2>What I bring to your team</h2>
+    <ul class="bring">
+      <li><strong>Production Flutter experience</strong>Building e-commerce apps at Kenland and mobile features at Altezzai, with reusable, responsive UI.</li>
+      <li><strong>Clean state management</strong>Provider and BLoC/Cubit to keep business logic separate and cut unnecessary widget rebuilds.</li>
+      <li><strong>Dependable API integration</strong>Dio interceptors, automatic JWT token refresh and proper error handling.</li>
+      <li><strong>Backend know-how</strong>Node.js, Express.js, NestJS, REST APIs, MySQL and PostgreSQL, so I can work with backend teams or cover gaps.</li>
+      <li><strong>Shipped to real users</strong>Acadobs is live on Google Play, with real-time messaging, tracking and multi-school access.</li>
+      <li><strong>Team workflow</strong>Comfortable with Jira, Git, GitHub and Bitbucket for sprints, branches and code reviews.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills and tools</h2>
+    <div class="skills">
+      <div class="card"><h3>Frontend (Mobile)</h3><div class="tags"><span>Flutter</span><span>Dart</span><span>Provider</span><span>BLoC / Cubit</span><span>Dio</span></div></div>
+      <div class="card"><h3>Backend</h3><div class="tags"><span>Node.js</span><span>Express.js</span><span>NestJS</span><span>REST APIs</span><span>JWT</span><span>JavaScript</span></div></div>
+      <div class="card"><h3>Databases</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span></div></div>
+      <div class="card"><h3>Tools used</h3><div class="tags"><span>Jira</span><span>Git</span><span>GitHub</span><span>Bitbucket</span><span>VS Code</span></div></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Frontend and backend work</h2>
+    <p style="color:var(--muted);max-width:64ch;margin:0 0 22px">On Acadobs, my school communication app on Google Play, I worked on both the Flutter app and the backend behind it.</p>
+    <div class="grid">
+      <div class="card"><h3>Frontend: Flutter app</h3>
+        <ul><li>Cross-platform mobile app in Flutter and Dart, published on Google Play.</li><li>Real-time teacher and parent communication screens.</li><li>Student progress tracking and school bus tracking.</li><li>One app for parents with children in multiple schools.</li></ul>
+        <div class="tags"><span>Flutter</span><span>Dart</span><span>Dio</span></div></div>
+      <div class="card"><h3>Backend: Node.js and MySQL</h3>
+        <ul><li>REST APIs built with Node.js and Express.js.</li><li>MySQL database for school, student and parent data.</li><li>API endpoints consumed by the Flutter app.</li></ul>
+        <div class="tags"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>MySQL</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Aug 2026 – Present</div>
+      <div><h3>Flutter Developer</h3><div class="co">Kenland IT Solutions, Technopark, Thiruvananthapuram</div>
+        <ul><li>Building and maintaining cross-platform e-commerce apps with reusable, responsive UI components.</li><li>Managing app state with Provider and BLoC/Cubit to keep business logic separate from UI.</li><li>Integrating REST APIs with Dio, including authentication and error handling. Tracking work in Jira.</li></ul></div>
+    </div>
+    <div class="job">
+      <div class="when">Jun 2025 – Jul 2026</div>
+      <div><h3>Flutter Developer</h3><div class="co">Altezzai, Kannur</div>
+        <ul><li>Built mobile features in Flutter and Dart that improved UI responsiveness.</li><li>Used Dio interceptors to optimize request handling and reduce API latency.</li><li>Designed app architecture with Provider, cutting unnecessary widget rebuilds.</li></ul></div>
+    </div>
+    <div class="job">
+      <div class="when">Feb 2025 – May 2025</div>
+      <div><h3>Software Development Intern</h3><div class="co">GTS Technologies, Kannur</div>
+        <ul><li>Built a notification system sending 1,000+ WhatsApp, SMS and email alerts each month.</li><li>Integrated Twilio and Sendinblue, reducing manual communication work by 90%.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card"><h3>Acadobs</h3><p>School communication platform, live on Google Play. Teachers and parents talk in real time, and parents can follow student progress and school buses across multiple schools in one app.</p><div class="tags"><span>Flutter</span><span>Node.js</span><span>Express.js</span><span>MySQL</span></div></article>
+      <article class="card"><h3>Shopynker</h3><p>Location-based e-commerce app with separate flows for shoppers and shop owners. Dio interceptors refresh JWT tokens automatically, and geolocation filters products by distance.</p><div class="tags"><span>Flutter</span><span>Dio</span><span>JWT</span></div></article>
+      <article class="card"><h3>Blood Donation App</h3><p>District-level donor coordination with location-aware search. It cut donor-to-club response time by 50% and supports 100+ active users.</p><div class="tags"><span>Flutter</span><span>REST APIs</span></div></article>
+      <article class="card"><h3>Ansar</h3><p>Secure NestJS backend for alumni engagement, with role-based access for admins and alumni and 5+ modules covering news, jobs, courses and notifications.</p><div class="tags"><span>NestJS</span><span>MySQL</span><span>JWT</span></div></article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="grid">
+      <div class="card"><h3>M.Sc. Computer Science</h3><p>Kannur University, 2023 – 2025</p></div>
+      <div class="card"><h3>B.Sc. Computer Science</h3><p>EMS College of Applied Science, 2019 – 2022</p></div>
+      <div class="card"><h3>Certified IT Infrastructure Cyber SOC Analyst</h3><p>RedTeam Hacker Academy, 2022 – 2023</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p style="color:var(--muted);max-width:60ch">Hiring a Flutter developer? I’m open to full-time roles in Bengaluru, Kochi, Thiruvananthapuram and remote. Email is the fastest way to reach me.</p>
+    <a class="big" href="mailto:nijusajeev434@gmail.com">nijusajeev434@gmail.com</a>
+    <div class="links">
+      <a href="tel:+919495435819">+91 94954 35819</a>
+      <a href="https://linkedin.com/in/niju-sajeev-34a586259">LinkedIn</a>
+      <a href="https://github.com/niju646">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© Niju Sajeev. Kannur, Kerala.</footer>
+</div>
+</body>
+</html>
