@@ -8,124 +8,143 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f7fb;--surface:#ffffff;--ink:#0e1a2b;--muted:#4b5b72;--line:#d8e0ec;
-  --accent:#0b6bcb;--accent-ink:#ffffff;--tag:#e6f0fb;--screen:#0e1a2b;--screen-ink:#e8f1fc;--ok:#13a38f;
+  --bg:#f6f8fc;--surface:#fff;--ink:#0d1b2e;--muted:#52627a;--line:#dde5f0;
+  --accent:#1565d8;--accent2:#0fa896;--tag:#e8f0fd;--on:#fff;--glow:rgba(21,101,216,.16);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1422;--surface:#122036;--ink:#e8f1fc;--muted:#9db0c9;--line:#22344f;
-    --accent:#5aa9ff;--accent-ink:#06121f;--tag:#16294a;--screen:#060d18;--screen-ink:#e8f1fc;--ok:#3fd1b8;color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--bg:#08111f;--surface:#101d33;--ink:#eaf2ff;--muted:#a0b2cc;--line:#20324d;--accent:#62adff;--accent2:#3fd6bf;--tag:#14284a;--on:#06121f;--glow:rgba(98,173,255,.2);color-scheme:dark}
 }
-:root[data-theme="dark"]{
-  --bg:#0b1422;--surface:#122036;--ink:#e8f1fc;--muted:#9db0c9;--line:#22344f;
-  --accent:#5aa9ff;--accent-ink:#06121f;--tag:#16294a;--screen:#060d18;--screen-ink:#e8f1fc;--ok:#3fd1b8;color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root[data-theme="dark"]{--bg:#08111f;--surface:#101d33;--ink:#eaf2ff;--muted:#a0b2cc;--line:#20324d;--accent:#62adff;--accent2:#3fd6bf;--tag:#14284a;--on:#06121f;--glow:rgba(98,173,255,.2);color-scheme:dark}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{display:flex;flex-wrap:wrap;gap:6px 20px;padding:20px 0;font-size:14px}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--accent)}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:36px 0 64px}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
-.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 26px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{font-weight:700;font-size:15px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2));text-decoration:none;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--tag)}
+.theme{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
+.hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;padding:64px 0 56px}
+.hero::before{content:"";position:absolute;inset:-40px -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,var(--glow),transparent 65%);z-index:-1;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--tag);color:var(--accent);font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 4px var(--glow)}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.06;margin:0 0 18px;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--accent);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:54ch;margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--accent)}
-.btn.main{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{color:var(--accent)}
-.badge{display:inline-block;background:var(--tag);color:var(--accent);font-weight:600;font-size:13.5px;padding:6px 14px;border-radius:99px;margin-bottom:16px}
-.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 0 44px}
-.glance div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glance b{display:block;font-size:24px;color:var(--accent);line-height:1.2}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--accent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:var(--on)}
+.btn.ghost{color:var(--accent);background:var(--surface)}
+.stage{position:relative;display:grid;place-items:center}
+.phone{width:min(250px,100%);border:9px solid var(--ink);border-radius:38px;background:linear-gradient(160deg,#0f2747,#0b4f63);padding:16px 14px 22px;color:#eaf2ff;box-shadow:0 30px 60px -20px var(--glow)}
+.phone .notch{width:64px;height:7px;border-radius:5px;background:rgba(255,255,255,.3);margin:0 auto 16px}
+.phone h3{font-size:12px;margin:0 0 10px;opacity:.75;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.app{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.1);margin-bottom:8px;font-size:13px;font-weight:600}
+.app b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#06121f;flex:none}
+.app small{display:block;font-weight:400;opacity:.7;font-size:11px}
+.chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px -12px var(--glow)}
+.chip.a{top:8%;left:-2%;color:var(--accent2)}
+.chip.b{bottom:10%;right:-2%;color:var(--accent)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding-bottom:20px}
+.glance div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.glance b{display:block;font-size:24px;line-height:1.2;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .glance span{font-size:13.5px;color:var(--muted)}
-.bring{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.bring li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:15px}
-.bring strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-.phone{width:min(260px,100%);margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--screen);padding:18px 14px 22px;color:var(--screen-ink)}
-.phone .notch{width:70px;height:7px;border-radius:5px;background:var(--line);margin:0 auto 16px;opacity:.5}
-.phone h3{font-size:13px;margin:0 0 10px;font-weight:600;opacity:.8}
-.app{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(120,170,230,.12);margin-bottom:8px;font-size:13px}
-.app i{width:30px;height:30px;border-radius:9px;background:var(--accent);flex:none}
-.app small{display:block;opacity:.65;font-size:11px}
-.live{color:var(--ok);font-weight:600}
-section{padding:44px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;margin:0 0 26px;letter-spacing:-.01em}
+section{padding:56px 0 8px}
+.eyebrow{color:var(--accent2);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:clamp(26px,4vw,34px);margin:0 0 26px;letter-spacing:-.015em;line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 6px;font-size:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px var(--glow)}
+.card h3{margin:0 0 8px;font-size:18px}
 .card p{margin:8px 0;color:var(--muted);font-size:15px}
 .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{background:var(--tag);color:var(--accent);font-size:12.5px;padding:3px 10px;border-radius:99px;font-weight:600}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.skills h3{font-size:15px;margin:0 0 8px}
-.job{display:grid;grid-template-columns:170px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}
-.when{color:var(--muted);font-size:14px}
-.job h3{margin:0;font-size:18px}
-.job .co{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:6px}
-.job ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.contact a.big{font-size:22px;font-weight:600;word-break:break-all}
-.links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr}
-  .job{grid-template-columns:1fr}
-}
+.card li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tags span{background:var(--tag);color:var(--accent);font-size:12.5px;padding:4px 11px;border-radius:99px;font-weight:600}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:14px}
+.live{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:600;color:var(--accent2);background:var(--tag);padding:2px 9px;border-radius:99px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;font-size:14px;font-weight:600}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.flow i{font-style:normal;color:var(--accent2)}
+.time{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line)}
+.job{position:relative;padding-bottom:30px}
+.job::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.when{color:var(--accent2);font-size:13px;font-weight:600}
+.job h3{margin:2px 0 0;font-size:19px}
+.co{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.cta{margin:56px 0 40px;border-radius:24px;padding:44px 28px;text-align:center;color:var(--on);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.cta h2{margin:0 0 10px}
+.cta p{margin:0 auto 22px;max-width:54ch;opacity:.92}
+.cta .btn{background:var(--on);color:var(--accent);border-color:transparent}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:20px}
+.links a{color:var(--on);font-weight:600}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
+@media (max-width:800px){.hero{grid-template-columns:1fr;padding-top:40px}.chip.a{left:2%}.chip.b{right:2%}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Sections">
-    <a href="#about">Why hire me</a><a href="#skills">Skills</a><a href="#stack">Frontend and backend</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-  </nav>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Back to top">NS</a>
+  <nav aria-label="Sections"><a href="#why">Why hire me</a><a href="#skills">Skills</a><a href="#stack">Frontend and backend</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" aria-label="Switch light or dark theme">◐</button>
+</div></header>
 
-  <header class="hero" id="top">
+<main class="wrap" id="top">
+  <div class="hero">
     <div>
-      <div class="badge">Open to Flutter Developer roles</div>
-      <h1>Niju Sajeev, Flutter Developer who ships production apps.</h1>
-      <p class="lead">1.5+ years building cross-platform e-commerce and communication apps in Flutter, with Node.js and NestJS backend experience. Currently at Kenland IT Solutions, Technopark. Looking for a full-time role in Bengaluru, Kochi, Thiruvananthapuram or remote.</p>
+      <div class="badge"><i></i>Open to Flutter Developer roles</div>
+      <h1>Niju Sajeev, <em>Flutter Developer</em> who ships production apps.</h1>
+      <p class="lead">1.5+ years building cross-platform e-commerce and communication apps in Flutter, with Node.js, Express.js and NestJS backend experience. Currently at Kenland IT Solutions, Technopark. Looking for a full-time role in Bengaluru, Kochi, Thiruvananthapuram or remote.</p>
       <div class="btns">
         <a class="btn main" href="mailto:nijusajeev434@gmail.com?subject=Flutter%20Developer%20opportunity">Contact me about a role</a>
         <a class="btn ghost" href="#projects">View my work</a>
       </div>
     </div>
-    <div class="phone" role="img" aria-label="Phone showing Niju’s apps">
-      <div class="notch"></div>
-      <h3>My apps</h3>
-      <div class="app"><i></i><div>Acadobs<small><span class="live">Live on Google Play</span></small></div></div>
-      <div class="app"><i></i><div>Shopynker<small>Location-based shopping</small></div></div>
-      <div class="app"><i></i><div>Blood Donation<small>Donor coordination</small></div></div>
+    <div class="stage">
+      <div class="phone" role="img" aria-label="Phone showing Niju’s apps">
+        <div class="notch"></div><h3>My apps</h3>
+        <div class="app"><b style="background:#62adff">A</b><div>Acadobs<small>Live on Google Play</small></div></div>
+        <div class="app"><b style="background:#3fd6bf">S</b><div>Shopynker<small>Location-based shopping</small></div></div>
+        <div class="app"><b style="background:#ffb86b">B</b><div>Blood Donation<small>Donor coordination</small></div></div>
+      </div>
+      <div class="chip a">Flutter · Dart</div><div class="chip b">Node.js · Express.js</div>
     </div>
-  </header>
+  </div>
 
-  <div class="glance" aria-label="At a glance">
+  <div class="glance reveal">
     <div><b>1.5+ years</b><span>Professional Flutter experience</span></div>
     <div><b>4 projects</b><span>Mobile apps and backend APIs</span></div>
     <div><b>Google Play</b><span>Published app, Acadobs</span></div>
-    <div><b>Full stack</b><span>Flutter with NestJS and Node.js</span></div>
+    <div><b>Full stack</b><span>Flutter with Node.js and Express.js</span></div>
   </div>
 
-  <section id="about">
-    <h2>What I bring to your team</h2>
-    <ul class="bring">
-      <li><strong>Production Flutter experience</strong>Building e-commerce apps at Kenland and mobile features at Altezzai, with reusable, responsive UI.</li>
-      <li><strong>Clean state management</strong>Provider and BLoC/Cubit to keep business logic separate and cut unnecessary widget rebuilds.</li>
-      <li><strong>Dependable API integration</strong>Dio interceptors, automatic JWT token refresh and proper error handling.</li>
-      <li><strong>Backend know-how</strong>Node.js, Express.js, NestJS, REST APIs, MySQL and PostgreSQL, so I can work with backend teams or cover gaps.</li>
-      <li><strong>Shipped to real users</strong>Acadobs is live on Google Play, with real-time messaging, tracking and multi-school access.</li>
-      <li><strong>Team workflow</strong>Comfortable with Jira, Git, GitHub and Bitbucket for sprints, branches and code reviews.</li>
-    </ul>
+  <section id="why" class="reveal">
+    <p class="eyebrow">Why hire me</p><h2>What I bring to your team</h2>
+    <div class="grid">
+      <div class="card"><h3>Production Flutter experience</h3><p>E-commerce apps at Kenland and mobile features at Altezzai, with reusable, responsive UI.</p></div>
+      <div class="card"><h3>Clean state management</h3><p>Provider and BLoC/Cubit keep business logic separate and cut unnecessary widget rebuilds.</p></div>
+      <div class="card"><h3>Dependable API integration</h3><p>Dio interceptors, automatic JWT token refresh and proper error handling.</p></div>
+      <div class="card"><h3>Backend know-how</h3><p>Node.js, Express.js, NestJS, REST APIs, MySQL and PostgreSQL, so I can work with backend teams or cover gaps.</p></div>
+      <div class="card"><h3>Shipped to real users</h3><p>Acadobs is live on Google Play, with real-time messaging, tracking and multi-school access.</p></div>
+      <div class="card"><h3>Team workflow</h3><p>Comfortable with Jira, Git, GitHub and Bitbucket for sprints, branches and code reviews.</p></div>
+    </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills and tools</h2>
-    <div class="skills">
+  <section id="skills" class="reveal">
+    <p class="eyebrow">Skills</p><h2>Skills and tools</h2>
+    <div class="grid">
       <div class="card"><h3>Frontend (Mobile)</h3><div class="tags"><span>Flutter</span><span>Dart</span><span>Provider</span><span>BLoC / Cubit</span><span>Dio</span></div></div>
       <div class="card"><h3>Backend</h3><div class="tags"><span>Node.js</span><span>Express.js</span><span>NestJS</span><span>REST APIs</span><span>JWT</span><span>JavaScript</span></div></div>
       <div class="card"><h3>Databases</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span></div></div>
@@ -133,9 +152,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
     </div>
   </section>
 
-  <section id="stack">
-    <h2>Frontend and backend work</h2>
-    <p style="color:var(--muted);max-width:64ch;margin:0 0 22px">On Acadobs, my school communication app on Google Play, I worked on both the Flutter app and the backend behind it.</p>
+  <section id="stack" class="reveal">
+    <p class="eyebrow">Full stack</p><h2>Frontend and backend work</h2>
+    <p style="color:var(--muted);max-width:64ch;margin:0 0 18px">On Acadobs, my school communication app on Google Play, I worked on both the Flutter app and the backend behind it.</p>
+    <div class="flow" aria-label="Acadobs architecture"><span>Flutter app</span><i>→</i><span>REST APIs</span><i>→</i><span>Node.js + Express.js</span><i>→</i><span>MySQL</span></div>
     <div class="grid">
       <div class="card"><h3>Frontend: Flutter app</h3>
         <ul><li>Cross-platform mobile app in Flutter and Dart, published on Google Play.</li><li>Real-time teacher and parent communication screens.</li><li>Student progress tracking and school bus tracking.</li><li>One app for parents with children in multiple schools.</li></ul>
@@ -146,56 +166,60 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
     </div>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="when">Aug 2026 – Present</div>
-      <div><h3>Flutter Developer</h3><div class="co">Kenland IT Solutions, Technopark, Thiruvananthapuram</div>
+  <section id="experience" class="reveal">
+    <p class="eyebrow">Experience</p><h2>Where I’ve worked</h2>
+    <div class="time">
+      <div class="job"><div class="when">Aug 2026 – Present</div><h3>Flutter Developer</h3><div class="co">Kenland IT Solutions, Technopark, Thiruvananthapuram</div>
         <ul><li>Building and maintaining cross-platform e-commerce apps with reusable, responsive UI components.</li><li>Managing app state with Provider and BLoC/Cubit to keep business logic separate from UI.</li><li>Integrating REST APIs with Dio, including authentication and error handling. Tracking work in Jira.</li></ul></div>
-    </div>
-    <div class="job">
-      <div class="when">Jun 2025 – Jul 2026</div>
-      <div><h3>Flutter Developer</h3><div class="co">Altezzai, Kannur</div>
+      <div class="job"><div class="when">Jun 2025 – Jul 2026</div><h3>Flutter Developer</h3><div class="co">Altezzai, Kannur</div>
         <ul><li>Built mobile features in Flutter and Dart that improved UI responsiveness.</li><li>Used Dio interceptors to optimize request handling and reduce API latency.</li><li>Designed app architecture with Provider, cutting unnecessary widget rebuilds.</li></ul></div>
-    </div>
-    <div class="job">
-      <div class="when">Feb 2025 – May 2025</div>
-      <div><h3>Software Development Intern</h3><div class="co">GTS Technologies, Kannur</div>
+      <div class="job"><div class="when">Feb 2025 – May 2025</div><h3>Software Development Intern</h3><div class="co">GTS Technologies, Kannur</div>
         <ul><li>Built a notification system sending 1,000+ WhatsApp, SMS and email alerts each month.</li><li>Integrated Twilio and Sendinblue, reducing manual communication work by 90%.</li></ul></div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
+  <section id="projects" class="reveal">
+    <p class="eyebrow">Projects</p><h2>Things I’ve built</h2>
     <div class="grid">
-      <article class="card"><h3>Acadobs</h3><p>School communication platform, live on Google Play. Teachers and parents talk in real time, and parents can follow student progress and school buses across multiple schools in one app.</p><div class="tags"><span>Flutter</span><span>Node.js</span><span>Express.js</span><span>MySQL</span></div></article>
-      <article class="card"><h3>Shopynker</h3><p>Location-based e-commerce app with separate flows for shoppers and shop owners. Dio interceptors refresh JWT tokens automatically, and geolocation filters products by distance.</p><div class="tags"><span>Flutter</span><span>Dio</span><span>JWT</span></div></article>
-      <article class="card"><h3>Blood Donation App</h3><p>District-level donor coordination with location-aware search. It cut donor-to-club response time by 50% and supports 100+ active users.</p><div class="tags"><span>Flutter</span><span>REST APIs</span></div></article>
-      <article class="card"><h3>Ansar</h3><p>Secure NestJS backend for alumni engagement, with role-based access for admins and alumni and 5+ modules covering news, jobs, courses and notifications.</p><div class="tags"><span>NestJS</span><span>MySQL</span><span>JWT</span></div></article>
+      <article class="card"><div class="ico">A</div><h3>Acadobs<span class="live">Live on Google Play</span></h3><p>School communication platform. Teachers and parents talk in real time, and parents can follow student progress and school buses across multiple schools in one app.</p><div class="tags"><span>Flutter</span><span>Node.js</span><span>Express.js</span><span>MySQL</span></div></article>
+      <article class="card"><div class="ico">S</div><h3>Shopynker</h3><p>Location-based e-commerce app with separate flows for shoppers and shop owners. Dio interceptors refresh JWT tokens automatically, and geolocation filters products by distance.</p><div class="tags"><span>Flutter</span><span>Dio</span><span>JWT</span></div></article>
+      <article class="card"><div class="ico">B</div><h3>Blood Donation App</h3><p>District-level donor coordination with location-aware search. It cut donor-to-club response time by 50% and supports 100+ active users.</p><div class="tags"><span>Flutter</span><span>REST APIs</span></div></article>
+      <article class="card"><div class="ico">N</div><h3>Ansar</h3><p>Secure NestJS backend for alumni engagement, with role-based access for admins and alumni and 5+ modules covering news, jobs, courses and notifications.</p><div class="tags"><span>NestJS</span><span>MySQL</span><span>JWT</span></div></article>
     </div>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
+  <section id="education" class="reveal">
+    <p class="eyebrow">Education</p><h2>Education and certification</h2>
     <div class="grid">
       <div class="card"><h3>M.Sc. Computer Science</h3><p>Kannur University, 2023 – 2025</p></div>
       <div class="card"><h3>B.Sc. Computer Science</h3><p>EMS College of Applied Science, 2019 – 2022</p></div>
-      <div class="card"><h3>Certified IT Infrastructure Cyber SOC Analyst</h3><p>RedTeam Hacker Academy, 2022 – 2023</p></div>
+      <div class="card"><h3>Cyber SOC Analyst</h3><p>Certified IT Infrastructure Cyber SOC Analyst, RedTeam Hacker Academy, 2022 – 2023</p></div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p style="color:var(--muted);max-width:60ch">Hiring a Flutter developer? I’m open to full-time roles in Bengaluru, Kochi, Thiruvananthapuram and remote. Email is the fastest way to reach me.</p>
-    <a class="big" href="mailto:nijusajeev434@gmail.com">nijusajeev434@gmail.com</a>
-    <div class="links">
-      <a href="tel:+919495435819">+91 94954 35819</a>
-      <a href="https://linkedin.com/in/niju-sajeev-34a586259">LinkedIn</a>
-      <a href="https://github.com/niju646">GitHub</a>
-    </div>
-  </section>
+  <div class="cta reveal" id="contact">
+    <h2>Let’s build something together</h2>
+    <p>Hiring a Flutter developer? I’m open to full-time roles in Bengaluru, Kochi, Thiruvananthapuram and remote. Email is the fastest way to reach me.</p>
+    <a class="btn" href="mailto:nijusajeev434@gmail.com?subject=Flutter%20Developer%20opportunity">nijusajeev434@gmail.com</a>
+    <div class="links"><a href="tel:+919495435819">+91 94954 35819</a><a href="https://linkedin.com/in/niju-sajeev-34a586259">LinkedIn</a><a href="https://github.com/niju646">GitHub</a></div>
+  </div>
+</main>
+<footer>© Niju Sajeev · Kannur, Kerala</footer>
 
-  <footer>© Niju Sajeev. Kannur, Kerala.</footer>
-</div>
+<script>
+document.documentElement.classList.add('js');
+var root=document.documentElement;
+try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+document.getElementById('theme').addEventListener('click',function(){
+  var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  var next=dark?'light':'dark';root.setAttribute('data-theme',next);
+  try{localStorage.setItem('theme',next);}catch(e){}
+});
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  els.forEach(function(el){io.observe(el);});
+}else{els.forEach(function(el){el.classList.add('in');});}
+</script>
 </body>
 </html>
